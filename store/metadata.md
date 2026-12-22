@@ -1,4 +1,4 @@
-# Signature Maker, App Store metadata (1.0.4)
+# Signature Maker, App Store metadata (1.0.5)
 
 Everything here is pasted into App Store Connect by Brian and Cowork. No em dashes anywhere, no brand words (no other signing products or PDF software), no "Unlock", "Premium", "Seamless", "Effortless", "Welcome", "Let's", "Professional-grade" or exclamation marks.
 
@@ -134,10 +134,19 @@ WHAT IT IS
 Signature Maker creates a signature image and places it on your document. It does not verify identity or certify signatures, and it is not an identity-verified electronic signature service.
 
 SIGNATURE MAKER PRO
-Free: drawing, typing and saving as many signatures as you like, your library, and the export preview. Your first export and your first signed document are free too. Pro adds exports and signed documents with no corner mark, all four pens and all twelve fonts, initials, and the date and text stamps. Weekly (with a free trial for new subscribers), yearly, or lifetime with one payment.
+Free: drawing, typing and saving as many signatures as you like, your library, and the export preview. Your first export and your first signed document are free too. Pro adds exports and signed documents with no corner mark, all four pens and all twelve fonts, initials, and the date and text stamps. Weekly, yearly, or lifetime with one payment.
 
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://bkdigitalleads-cmyk.github.io/signaturemaker/privacy.html
+
+## What's New (1.0.5)
+The same line as 1.0.4 in every listing. It says nothing about the trial.
+
+- English, in English (U.S.), Spanish (Mexico) and the seven English listings (ar-SA, ko, pt-BR, ru, vi, zh-Hans, zh-Hant): Small fixes and improvements.
+- German (de-DE): Kleine Fehlerbehebungen und Verbesserungen.
+- French (fr-FR): Petites corrections et améliorations.
+- Spanish (es-ES): Pequeñas correcciones y mejoras.
+- Italian (it): Piccole correzioni e miglioramenti.
 
 ## What's New (1.0.4)
 - English, in English (U.S.), Spanish (Mexico) and the seven English listings (ar-SA, ko, pt-BR, ru, vi, zh-Hans, zh-Hant): Small fixes and improvements.
@@ -173,15 +182,15 @@ Primary: Productivity. Secondary: Business.
 ## App Privacy (nutrition label)
 Purchases (Purchase History), used for App Functionality, not linked to the user's identity, not used for tracking. This is the label in App Store Connect (Nov 16), because RevenueCat keeps the purchase history, under an anonymous app user id, to confirm Pro. Nothing else is collected: signatures and documents stay in the app's storage on the device and are never uploaded, and there is no account and no analytics.
 
-Permissions: only NSPhotoLibraryAddUsageDescription (add-only, asked the first time someone taps Save to Photos). Photos of documents are chosen with the system photo picker, which needs no access. No camera, microphone or location. One local notification, the trial reminder, asked on the onboarding reminder screen.
+Permissions: only NSPhotoLibraryAddUsageDescription (add-only, asked the first time someone taps Save to Photos). Photos of documents are chosen with the system photo picker, which needs no access. No camera, microphone or location. One local notification, the trial reminder. Its permission is asked on the onboarding reminder screen, which shows only when the App Store offers a free trial on Weekly that the Apple ID can still get. With no trial on offer the app asks for no notification permission and sends nothing.
 
 ## Pricing and RevenueCat
 - Subscription group "Signature Maker Pro".
-- `signature_pro_weekly`: auto-renewing weekly, $4.99/week, 3-day free trial (introductory offer). RevenueCat package `$rc_weekly`. Listed first and preselected on the onboarding paywall.
+- `signature_pro_weekly`: auto-renewing weekly, $4.99/week. RevenueCat package `$rc_weekly`. Listed first and preselected on the onboarding paywall. Its 3-day free trial (introductory offer) is ended in App Store Connect when 1.0.5 goes live, on Brian's word (decided Dec 21, 2026: people took the trial, made one signature and cancelled). Until that day the App Store still reports the trial and the app still shows it; from that day Weekly is $4.99 a week with no trial. People already in a trial keep it.
 - `signature_pro_yearly`: auto-renewing yearly, $19.99/year, no trial. RevenueCat package `$rc_annual`.
 - `signature_pro_lifetime`: non-consumable, $39.99 one time. RevenueCat package `$rc_lifetime`. Listed first and preselected on the in-app paywall as "Lifetime, pay once".
 - RevenueCat: entitlement `pro` (attach all three products), offering `default` with the three packages.
-- Prices and trial text in the app always come from StoreKit.
+- Prices and trial text in the app always come from StoreKit, so the app is true on both sides of the day the trial ends: no app text names a trial unless the App Store reports one for this Apple ID.
 
 ## App Review contact and support
 - Support URL: https://bkdigitalleads-cmyk.github.io/signaturemaker/support.html (has the contact address).
@@ -194,9 +203,9 @@ Signature Maker makes signature images and places them on documents the user alr
 
 Free: drawing, typing and saving any number of signatures, the library, and the export preview. The first signature export (any format) and the first signed document are free and unmarked. After that, an export or a signed document opens the in-app paywall first; closing it still saves the file, with a small "Made with Signature Maker" mark in the corner, so the user is never stuck.
 
-Pro adds exports and signed documents with no mark, the Marker and Fountain pens, eight more script fonts, initials, and the date and text stamps. Products: weekly with a 3-day free trial, yearly, and a one-time lifetime purchase. Restore purchases is on both paywalls and in Settings.
+Pro adds exports and signed documents with no mark, the Marker and Fountain pens, eight more script fonts, initials, and the date and text stamps. Three plans: Weekly and Yearly (auto-renewing subscriptions) and Lifetime (one payment), each with its price from the App Store. Restore purchases is on both paywalls and in Settings.
 
-On first launch: three short screens that show the app (a signature being drawn, the same signature as a transparent image, and on a lease), a question about what the user needs today (it only picks the first tab), then "Sign here" with the drawing pad, where the user can draw or type a signature or tap "Skip for now". If the Apple ID can still get the free trial, two screens explain the trial and its reminder (the reminder screen may ask for notification permission, used only for one local reminder the day before a trial ends). Then the paywall opens. The close button (X, top right) appears after 3 seconds; tapping it shows a small sheet saying the first export and the first signed document are free, with a Claim button that closes it. The app then opens. The native rating prompt (StoreKit) may appear after Claim or after a trial starts; it is never shown more than once per launch.
+On first launch: three short screens that show the app (a signature being drawn, the same signature as a transparent image, and on a lease), a question about what the user needs today (it only picks the first tab), then "Sign here" with the drawing pad, where the user can draw or type a signature or tap "Skip for now". Then the paywall opens. Two short screens come before it only when the App Store reports a free introductory offer on Weekly that the Apple ID can still get: one explains the trial and one offers a reminder (it may ask for notification permission, used only for one local reminder the day before a trial ends). With no such offer they are skipped and nothing asks for notifications. The close button (X, top right) appears after 3 seconds; tapping it shows a small sheet saying the first export and the first signed document are free, with a Claim button that closes it. The app then opens. The native rating prompt (StoreKit) may appear after Claim, or after a free trial starts when one is on offer; it is never shown more than once per launch.
 
 To test signing with any PDF: open the Files app (or Mail) on the test device, tap any PDF, tap Share and choose Signature Maker; or in the app, open Documents and tap Open a PDF. Tap Signature (the signature from onboarding is already there; if it was skipped, the app asks you to draw one first), drag it onto the page, pinch or pull its corner to resize, then tap Done signing. The signed copy appears in Documents with Open and Share. To test a signature image: on Create, draw with a finger, tap Save signature, and on the export screen tap Share Transparent PNG.
 
