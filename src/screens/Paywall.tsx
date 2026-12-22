@@ -26,11 +26,13 @@ const ONBOARDING_CLOSE_DELAY_MS = 3000;
 /**
  * Two paywalls in one component (the engine's, from Migraine Log, Image to
  * Text, Pumping and Odo 1.0.6), now with three rows: signature_pro_weekly
- * ($rc_weekly, 3-day free trial), signature_pro_yearly ($rc_annual) and
+ * ($rc_weekly), signature_pro_yearly ($rc_annual) and
  * signature_pro_lifetime ($rc_lifetime, one-time).
- *  - onboarding: after the trial and reminder screens. Weekly first and
- *    preselected; trial wording only when this Apple ID can get the trial;
- *    the close button appears after 3 seconds.
+ *  - onboarding: after "Sign here" (and the trial and reminder screens,
+ *    when the store offers a trial). Weekly first and preselected; trial
+ *    wording only when StoreKit reports a free trial on Weekly and this
+ *    Apple ID can get it, otherwise the plain weekly price; the close
+ *    button appears after 3 seconds.
  *  - in-app (second export, second signed document, a locked pen, font or
  *    stamp, Settings): "Lifetime, pay once" first and preselected, no trial
  *    advertised.

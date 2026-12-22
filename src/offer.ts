@@ -55,8 +55,9 @@ export function planTypeOf(packageType: string): PlanType | null {
 }
 
 /**
- * The plans shown, in order. Onboarding: weekly first (it carries the free
- * trial), then yearly, then lifetime. In the app: lifetime first ("Lifetime,
+ * The plans shown, in order. Onboarding: weekly first (the plan that carries
+ * a free trial when the store offers one; the order is the same when it
+ * does not), then yearly, then lifetime. In the app: lifetime first ("Lifetime,
  * pay once"), then yearly, then weekly. Someone who arrives with one urgent
  * lease and comes back for a second is buying a tool, and utilities sell
  * one-time prices; lifetime costs about two years of yearly.
