@@ -2,6 +2,8 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-25: automatic checks on pull requests, no build (branch claude/ci-checks; only .github/workflows/checks.yml and NOTES.md, neither on a path in .eas/workflows/deploy.yml). GitHub now runs `npx tsc --noEmit` and `npm test` on every pull request and shows a tick or a cross on it. Why: until now the checks ran only when the person or session making the change ran them. It builds nothing, uploads nothing and uses no secrets; it is free on a public repo. Checked: the workflow ran on its own pull request and passed.
+
 - 2026-12-21: website only, no build (branch claude/web-no-trial, from main a34a453; only docs/ and NOTES.md, nothing on an EAS path, still 1.0.5 build 8). To be merged on the day 1.0.5 is live and the weekly trial is ended in App Store Connect, not before.
   - The weekly free trial comes off the site so it is true once the trial ends. Home page (docs/index.html): the price answer, visible and in its FAQPage data, now reads "It is $4.99 a week, $19.99 a year, or $39.99 once for lifetime." and the sentence about the trial reminder is gone; the weekly offer in the app's structured data is named "Signature Maker Pro, weekly" (it was "weekly (3 days free)"). Support page (docs/support.html): "Pro is $4.99 a week, $19.99 a year, or $39.99 once for lifetime".
   - Unchanged: the privacy page's reminder line ("If you start a free trial and allow notifications") stays true, since it only says what happens if a trial starts. The three guide pages name no prices.
