@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, radius, space, type, Theme } from '../theme';
 import { useApp } from '../state';
 import { getOffering } from '../purchases';
-import { getTrialEligibleIds, trialLabel } from '../trial';
+import { getTrialEligibleIds, trialLabel, withTrialWait } from '../trial';
 import { requestReminderPermission } from '../reminder';
 import { trialLength } from '../offer';
 import type { Need } from '../rules';
@@ -48,7 +48,7 @@ async function loadTrialOffer(): Promise<TrialOffer | null> {
 /** Starts the eligibility check early; it is ready long before the trial screen. */
 function trialOffer(): Promise<TrialOffer | null> {
   if (!offerPromise) offerPromise = loadTrialOffer().catch(() => null);
-  return offerPromise;
+  return withTrialWait(offerPromise, null);
 }
 
 export default function Welcome({ onDone }: { onDone: () => void }) {

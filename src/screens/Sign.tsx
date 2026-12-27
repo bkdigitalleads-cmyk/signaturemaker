@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, GestureResponderEvent, Image, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, GestureResponderEvent, Image, KeyboardAvoidingView, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as MailComposer from 'expo-mail-composer';
 import { useTheme, radius, space, type, Theme } from '../theme';
@@ -323,7 +323,7 @@ export default function Sign({ doc, onClose }: { doc: OpenDoc; onClose: () => vo
 
   const scale = frame.scale;
   return (
-    <View style={{ flex: 1 }}>
+    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top} style={{ flex: 1 }}>
       <TopBar
         theme={theme}
         title={doc.name}
@@ -459,7 +459,7 @@ export default function Sign({ doc, onClose }: { doc: OpenDoc; onClose: () => vo
         </View>
         <PaywallModal privacyUrl={PRIVACY_URL} nested />
       </Modal>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

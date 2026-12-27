@@ -6,7 +6,7 @@ import { useTheme, radius, space, tabular, type, Theme } from '../theme';
 import { useApp } from '../state';
 import type { PaywallReason } from '../gates';
 import { getOffering, purchasePackage, restorePurchases, isBillingAvailable } from '../purchases';
-import { getTrialEligibleIds, inFreeTrial, trialLabel } from '../trial';
+import { getTrialEligibleIds, inFreeTrial, trialLabel, withTrialWait } from '../trial';
 import { purchaseReview } from '../rules';
 import { maybeRequestReview } from '../reviews';
 import { defaultSignature } from '../library';
@@ -70,7 +70,7 @@ export default function PaywallModal({ privacyUrl, onboarding = false, nested = 
     (async () => {
       const off = await getOffering();
       setOffering(off);
-      setTrialEligible(await getTrialEligibleIds(off?.availablePackages ?? []));
+      setTrialEligible(await withTrialWait(getTrialEligibleIds(off?.availablePackages ?? []), new Set<string>()));
       const pkgs = (off?.availablePackages ?? []).filter((p) => planTypeOf(p.packageType) != null);
       const pick = preselect(pkgs.map((p) => p.packageType), onboarding);
       setSelected(pkgs.find((p) => p.packageType === pick) ?? null);
