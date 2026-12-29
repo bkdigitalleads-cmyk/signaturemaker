@@ -2,6 +2,9 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-29: version 1.0.6 build 9 (from 1.0.5 build 8; branch claude/keyboard-and-trial-wait, same pull request, NOT merged). Numbers only: app.json, package.json, package-lock.json and the test that checks them. This makes the branch ready to build; the fixes on it are the ones in the entry below (the signing page above the keyboard, the time limit on the App Store wait).
+  - This build is to be made on Brian's Mac, not in Expo's cloud. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds number 9 a second time and the upload fails.
+  - Checked: npx tsc --noEmit and npm test pass.
 - 2026-12-27: two fixes for the next build (branch claude/keyboard-and-trial-wait, pull request, NOT merged; app.json unchanged at 1.0.5 build 8, so raise the build number before merging; merging starts a build). Why: on Dec 27 the app was run in the iOS simulator on Brian's Mac (a scratch copy built with Xcode 27).
   - Adding text to a document: the keyboard covered the text box and the Done signing button, so the words could not be seen while typing. The Date button uses the same box. The signing page now moves up above the keyboard (src/screens/Sign.tsx, one wrapper). Rebuilt and retested there on a simulated iPhone 17.
   - The first-launch pages and the upgrade screen waited for the App Store's answer about a free trial with no time limit, which can leave a spinner and no button. Both now wait at most 5 seconds and carry on as when no trial is on offer (`withTrialWait`, src/trial.ts; src/screens/Welcome.tsx, src/screens/Paywall.tsx). Same change as in Barometer, where it was tested with the App Store made to never answer. In this app it was applied and checked but NOT run in the simulator.
